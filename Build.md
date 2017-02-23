@@ -1,13 +1,17 @@
 # Сборка анализатора
 
-Сборка анализатора поддерживается как в Microsoft Windows так и в Unix-подобных системах. Начиная с Windows 10 c установленным [Anniversary Update](https://www.microsoft.com/en-us/windows/features) возможна сборка анализатора в [Bash on Ubuntu on Windows](https://blogs.msdn.microsoft.com/wsl/2016/07/08/bash-on-ubuntu-on-windows-10-anniversary-update/) (инструкцию по установке Bash on Ubuntu on Windows можно посмотреть [здесь](https://msdn.microsoft.com/commandline/wsl/install_guide?f=255&MSPPError=-2147217396)). Для сборки системы необходимо наличие компилятора С++ с поддержкой С++11, [CMake](https://cmake.org/) версии не ниже 2.8.0 и системы контроля версий Subversion. В ОС Windows может быть использован, например, [TortoiseSVN](https://tortoisesvn.net/). Также необходимо наличие LLVM и Clang версии 3.8. В ОС Windows необходимые версии могут быть скачаны автоматически при конфигурации проекта с помощью CMake. В Unix-подобных системах, а также в Bash on Ubuntu on Windows можно использовать готовые пакеты LLVM и Clang.
+Сборка анализатора поддерживается как в Microsoft Windows так и в Unix-подобных системах. Начиная с Windows 10 c установленным [Anniversary Update](https://www.microsoft.com/en-us/windows/features) возможна сборка анализатора в [Bash on Ubuntu on Windows](https://blogs.msdn.microsoft.com/wsl/2016/07/08/bash-on-ubuntu-on-windows-10-anniversary-update/) (инструкцию по установке Bash on Ubuntu on Windows можно посмотреть [здесь](https://msdn.microsoft.com/commandline/wsl/install_guide?f=255&MSPPError=-2147217396)). Для сборки системы необходимо наличие компилятора С++ с поддержкой С++11, [CMake](https://cmake.org/) версии не ниже 2.8.0. Также необходимо наличие LLVM и Clang версии 3.8. В ОС Windows необходимые версии могут быть скачаны автоматически при конфигурации проекта с помощью CMake. В Unix-подобных системах, а также в Bash on Ubuntu on Windows можно использовать готовые пакеты LLVM и Clang.
 
-> **Предупреждение.** Необходимо, чтобы путь к Subversion был указан в переменной окружения PATH.
-
+> **Предупреждение.** Для автоматической загрузки LLVM и Clang необходимо наличие системы контроля версий Subversion. В ОС Windows может быть использован, например, [TortoiseSVN](https://tortoisesvn.net/). Путь к Subversion должен быть указан в переменной окружения PATH.
 
 Возможность сборки проверена в ОС Windows 10 с помощью [Microsoft Visual Studio 2015 Community](https://www.visualstudio.com/vs-2015-product-editions) и Bash on Ubuntu on Windows c помощью GCC 4.8.4, и в ОС Ubuntu 16.04 LTS c помощью GCC 5.3.1. Для построения проекта Visual Studio, в Bash on Ubuntu on Windows и Makefile применялись CMake 3.3.0., CMake 2.8.12.2 и Cmake 3.5.1 соответственно. Сборка в более ранних версиях Microsoft Visual Studio невозможна из-за недостаточной поддержки стандарта C++11 в поставляемом компиляторе. При сборке в Bash on Ubuntu on Windows использовались готовые пакеты LLVM и Clang, возможность ручной сборки данных пакетов не проверялась.
 
-Предположим, что репозиторий уже загружен и локальная копия создана в каталоге *_path-to-dvmhrepo_*.
+Для сборки анализатора потребуется доступ к функциональности, предоставляемой Base Construction Library (BCL) и доступной из репозитория IDB. Для удобства сборки может быть использован репозиторий SAPFOR, интегрирующий все компонент системы САПФОР. Для его загрузки следует выполнить команду
+
+````bash
+git clone --recurse-submodules .../dvm-system/sapfor
+````
+Предположим, что репозиторий уже загружен и локальная копия создана в каталоге *_path-to-sapfor_*.
 
 Сборка системы выполняется в два этапа:
 
@@ -20,7 +24,7 @@
 
 > **Предупреждение.** Для работы с графическим интерфейсом в Bash on Ubuntu on Windows необходимо в ОС Windows 10 предварительно установить и запустить [Xming X Server for Windows](https://sourceforge.net/projects/xming/). Кроме того, в Bash один раз нужно отредактировать файл `.bashrc`, расположенный в домашней директории, добавив в его конец строку `export DISPLAY=localhost:0.0`. Чтобы изменения вступили в силу нужно выполнить команду `source .bashrc`.
 
-1. В поле **Where is the source-code** указываем пусть к исходному коду анализатора **_path-to-dvmhrepo_/sapfor/analyzers/tsar/trunk**.
+1. В поле **Where is the source-code** указываем пусть к исходному коду анализатора **_path-to-sapfor_/analyzers/tsar/trunk**.
 2. В поле **Where to build the binaries** указываем путь, где должен располагаться проект Microsoft Visual Studio или makefile в случае Unix-подобной ОС.
 3. Нажимаем кнопку **Configure**.
 4. Если директории, где предполагается разместить проект не существует, то в появившемся окне нажимаем **Yes**.
