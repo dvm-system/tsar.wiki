@@ -1,15 +1,19 @@
 # Сборка анализатора
 
-Сборка анализатора поддерживается как в Microsoft Windows так и в Unix-подобных системах. Начиная с Windows 10 c установленным [Anniversary Update](https://www.microsoft.com/en-us/windows/features) возможна сборка анализатора в [Bash on Ubuntu on Windows](https://blogs.msdn.microsoft.com/wsl/2016/07/08/bash-on-ubuntu-on-windows-10-anniversary-update/) (инструкцию по установке Bash on Ubuntu on Windows можно посмотреть [здесь](https://msdn.microsoft.com/commandline/wsl/install_guide?f=255&MSPPError=-2147217396)). Для сборки системы необходимо наличие компилятора С++ с поддержкой С++11, [CMake](https://cmake.org/) версии не ниже 2.8.0. Также необходимо наличие LLVM и Clang версии 3.8. В ОС Windows необходимые версии могут быть скачаны автоматически при конфигурации проекта с помощью CMake. В Unix-подобных системах, а также в Bash on Ubuntu on Windows можно использовать готовые пакеты LLVM и Clang.
+Сборка анализатора поддерживается как в Microsoft Windows так и в Unix-подобных системах. Начиная с Windows 10 c установленным [Anniversary Update](https://www.microsoft.com/en-us/windows/features), возможна сборка анализатора в [Bash on Ubuntu on Windows](https://blogs.msdn.microsoft.com/wsl/2016/07/08/bash-on-ubuntu-on-windows-10-anniversary-update/) (инструкцию по установке Bash on Ubuntu on Windows можно посмотреть [здесь](https://msdn.microsoft.com/commandline/wsl/install_guide?f=255&MSPPError=-2147217396)). Для сборки системы необходимо наличие компилятора С++ с поддержкой С++11, [CMake](https://cmake.org/) версии не ниже 3.4.3. Также необходимо наличие LLVM и Clang версии 4.0. В ОС Windows необходимые версии могут быть скачаны автоматически при конфигурации проекта с помощью CMake. В Unix-подобных системах, а также в Bash on Ubuntu on Windows можно использовать готовые пакеты LLVM и Clang.
 
 > **Предупреждение.** Для автоматической загрузки LLVM и Clang необходимо наличие системы контроля версий Subversion. В ОС Windows может быть использован, например, [TortoiseSVN](https://tortoisesvn.net/). Путь к Subversion должен быть указан в переменной окружения PATH.
 
-Возможность сборки проверена в ОС Windows 10 с помощью [Microsoft Visual Studio 2015 Community](https://www.visualstudio.com/vs-2015-product-editions) и Bash on Ubuntu on Windows c помощью GCC 4.8.4, и в ОС Ubuntu 16.04 LTS c помощью GCC 5.3.1. Для построения проекта Visual Studio, в Bash on Ubuntu on Windows и Makefile применялись CMake 3.3.0., CMake 2.8.12.2 и Cmake 3.5.1 соответственно. Сборка в более ранних версиях Microsoft Visual Studio невозможна из-за недостаточной поддержки стандарта C++11 в поставляемом компиляторе. При сборке в Bash on Ubuntu on Windows использовались готовые пакеты LLVM и Clang, возможность ручной сборки данных пакетов не проверялась.
+Возможность сборки проверена в ОС Windows 10 с помощью [Microsoft Visual Studio 2015 (2017 RC) Community](https://www.visualstudio.com/ru/vs/) и  и Bash on Ubuntu on Windows c помощью GCC 4.8.4, и в ОС Ubuntu 16.04 LTS c помощью GCC 5.3.1. Для построения проекта Visual Studio, в Bash on Ubuntu on Windows и Makefile применялись CMake 3.8.0-rc2 и Cmake 3.7.2 соответственно. Сборка в более ранних версиях Microsoft Visual Studio невозможна из-за недостаточной поддержки стандарта C++11 в поставляемом компиляторе. При сборке в Bash on Ubuntu on Windows использовались готовые пакеты LLVM и Clang, возможность ручной сборки данных пакетов не проверялась.
 
 Для сборки анализатора потребуется доступ к функциональности, предоставляемой Base Construction Library (BCL) и доступной из репозитория IDB. Для удобства сборки может быть использован репозиторий SAPFOR, интегрирующий все компонент системы САПФОР. Для его загрузки следует выполнить команду
 
 ````bash
 git clone --recurse-submodules .../dvm-system/sapfor
+cd sapfor/analyzer/tsar/trunk
+git checkout master
+cd ../../../idb/trunk/
+git checkout master
 ````
 Предположим, что репозиторий уже загружен и локальная копия создана в каталоге *_path-to-sapfor_*.
 
@@ -41,7 +45,7 @@ git clone --recurse-submodules .../dvm-system/sapfor
 * **BUILD\_LLC** - включает сборку статического компилятора внутреннего представления LLVM llc в проект.
 * **BUILD\_TSAR** - включает сборку статический анализатор TSAR в проект.
 
-> **Предупреждение.** Для сборки TSAR обязательно наличие LLVM версии 3.8. Сборка дополнительных инструментов возможна начиная с версии LLVM 3.4.2. Сборка инструментов предполагает применение дополнительных патчей на рабочую копию с исходными кодами LLVM и Clang для устранения ошибок компиляции.
+> **Предупреждение.** Для сборки TSAR обязательно наличие LLVM версии 4.0. Сборка дополнительных инструментов возможна начиная с версии LLVM 3.4.2. Сборка инструментов предполагает применение дополнительных патчей на рабочую копию с исходными кодами LLVM и Clang для устранения ошибок компиляции.
 
 Для сборки инструментов нужны исходные коды, либо установленные пакеты LLVM и Clang, способ получения которых можно указать с помощью опций: **PACKAGE\_LLVM**, **DOWNLOAD\_LLVM**, **LOCAL\_LLVM**.
 
@@ -51,25 +55,14 @@ git clone --recurse-submodules .../dvm-system/sapfor
 
 ````bash
 wget -O - http://apt.llvm.org/llvm-snapshot.gpg.key|sudo apt-key add -
-sudo apt-get install llvm-3.8-dev libclang-3.8-dev zlib1g-dev libedit-dev
+sudo apt-get install llvm-4.0-dev libclang-4.0-dev zlib1g-dev libedit-dev
 ````
 
-> **Предупреждение.** Не включайте опцию **PACKAGE\_LLVM**, если до этого сборка выполнялась в другом режиме. Перейдите в отдельную директорию и начните сборку в режиме **PACKAGE\_LLVM** заново.
-
-Установленные пакеты LLVM и Clang версии 3.8 могут некорректно работать с CMake, что препятствует успешной сборке анализатора. Для устранения возникающей [ошибки](https://github.com/iovisor/bcc/issues/492) можно воспользоваться решением приведенном в данной [статье](https://github.com/iovisor/bcc/issues/492), суть которого заключается в необходимости дополнительно выполнить следующие команды:
-
-````bash
-sudo mkdir -p /usr/lib/llvm-3.8/share/llvm
-sudo ln -s /usr/share/llvm-3.8/cmake /usr/lib/llvm-3.8/share/llvm/cmake
-sudo sed -i -e '/get_filename_component(LLVM_INSTALL_PREFIX/ {s|^|#|}' -e '/^# Compute the installation prefix/i set(LLVM_INSTALL_PREFIX "/usr/lib/llvm-3.8")' /usr/lib/llvm-3.8/share/llvm/cmake/LLVMConfig.cmake
-sudo sed -i '/_IMPORT_CHECK_TARGETS Polly/ {s|^|#|}' /usr/lib/llvm-3.8/share/llvm/cmake/LLVMExports-relwithdebinfo.cmake
-sudo sed -i '/_IMPORT_CHECK_TARGETS sancov/ {s|^|#|}' /usr/lib/llvm-3.8/share/llvm/cmake/LLVMExports-relwithdebinfo.cmake
-sudo ln -s /usr/lib/x86_64-linux-gnu/libLLVM-3.8.so.1 /usr/lib/llvm-3.8/lib/*
-````
+> **Предупреждение.** При возникновении ошибок во время поиске нужных библиотек следует проверить были ли добавлены пути к нужным репозиториям в файле `/etc/apt/sources.list`. В данном файле должны присутствовать репозитории вида `deb http://apt.llvm.org/ ... ` и `deb-src http://apt.llvm.org/ ... `. Точные пути в зависимости от версии операционной системы доступны [здесь](http://apt.llvm.org/). При необходимости они могут быть добавлены в `/etc/apt/sources.list` вручную.
 
 ### DOWNLOAD\_LLVM
 
-Данная опция указывает на необходимость автоматической загрузки LLVM и Clang во время конфигурации проекта. Кроме того каждый раз при сборке проекта будет выполняться проверка наличия обновлений. Путь к репозиторию LLVM и Clang должен быть указан в **LLVM\_REPO** и **CLANG\_REPO** соответственно. Версии LLVM и Clang должны быть согласованы, по умолчанию используется версия 3.8. Опция **LLVM\_SOURCE\_DIR** позволяет задать каталог, в который будут загружены LLVM и Clang.
+Данная опция указывает на необходимость автоматической загрузки LLVM и Clang во время конфигурации проекта. Кроме того каждый раз при сборке проекта будет выполняться проверка наличия обновлений. Путь к репозиторию LLVM и Clang должен быть указан в **LLVM\_REPO** и **CLANG\_REPO** соответственно. Версии LLVM и Clang должны быть согласованы, по умолчанию используется версия 4.0. Опция **LLVM\_SOURCE\_DIR** позволяет задать каталог, в который будут загружены LLVM и Clang.
 
 ### LOCAL\_LLVM
 
