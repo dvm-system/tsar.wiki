@@ -4,7 +4,7 @@
 
 ---
 
-- [1. Instrumentation and dynamic analysis](#markdown-header-1)
+- [1. Инструментация и динамический анализ программы](#markdown-header-1)
 - [2. Обозначения формальных параметров](#markdown-header-2)
 - [3. Мета информация](#markdown-header-3)
     - [3.1. Функции для регистрации мета строк и типов](#markdown-header-31)
