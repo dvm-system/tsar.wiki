@@ -1,5 +1,9 @@
 # Сборка анализатора
 
+[Home](Home) | [User Guide](User.md) | [Building Guide](Build.md) | [Coding Standards](Code.md) | [Instrumentation](Instr.md)
+
+---
+
 Сборка анализатора поддерживается как в Microsoft Windows так и в Unix-подобных системах. Начиная с Windows 10 c установленным [Anniversary Update](https://www.microsoft.com/en-us/windows/features), возможна сборка анализатора в [Bash on Ubuntu on Windows](https://blogs.msdn.microsoft.com/wsl/2016/07/08/bash-on-ubuntu-on-windows-10-anniversary-update/) (инструкцию по установке Bash on Ubuntu on Windows можно посмотреть [здесь](https://msdn.microsoft.com/commandline/wsl/install_guide?f=255&MSPPError=-2147217396)). Для сборки системы необходимо наличие системы контроля версий [Git](https://git-scm.com/), компилятора С++ с поддержкой С++11, [CMake](https://cmake.org/) версии не ниже 3.4.3. Также необходимо наличие LLVM и Clang версии 4.0. В ОС Windows необходимые версии могут быть скачаны автоматически при конфигурации проекта с помощью CMake. В этом случае необходимо наличие устаноленной системы контроля версий Subversion, например, в виде [TortoiseSVN](https://tortoisesvn.net/) и [Python](https://www.python.org/) версии 2.7 для их сборки. В Unix-подобных системах, а также в Bash on Ubuntu on Windows можно использовать готовые пакеты LLVM и Clang.
 
 > **Предупреждение.** Для автоматической загрузки LLVM и Clang необходимо наличие системы контроля версий Subversion. В ОС Windows может быть использован, например, [TortoiseSVN](https://tortoisesvn.net/). Путь к Subversion должен быть указан в переменной окружения PATH.
