@@ -170,7 +170,8 @@ class PrivateRecognitionPass :
 
 ## Перечисления
 
-Перечисления должны начинаться со вспомогательного элемента с префиксом `FIRST` и заканчиваться тремя вспомогательными элементами с префиксами `LAST`, `INVALID`, `NUMBER` соответственно.
+Перечисления, используемые для задания вида объекта, должны начинаться со вспомогательного элемента с префиксом `FIRST` и заканчиваться тремя вспомогательными элементами с префиксами `LAST`, `INVALID`, `NUMBER` соответственно.
+
 ````C++
   /// Kind of a node.
   /// If you add a new kind of region it should be in the range between
@@ -192,6 +193,24 @@ class PrivateRecognitionPass :
     NUMBER_KIND = INVALID_KIND,
   };
 ````
+
+В некоторых ситуация допускается использование перечислений без вспомогательных элементов. В этом случае к именам элементов применяются правила именования переменных. Например, следующее перечисление задает битовые флаги. Для удобства используется перегрузка для битовых операций над элементами перечисления, реализованная в LLVM и позволяющая избежать явных приведений типов (`LoopBoundKind BoundFlag = LoopStartIsKnown | LoopEndIsKnown`).
+
+```C++
+#include <llvm/ADT/BitmaskEnum.h>
+
+LLVM_ENABLE_BITMASK_ENUMS_IN_NAMESPACE()
+
+  enum LoopBoundKind : short {
+    LoopBoundIsUnknown = 0,
+    LoopStartIsKnown = 1u << 0,
+    LoopEndIsKnown = 1u << 1,
+    LoopStepIsKnown = 1u << 2,
+    LoopBoundUnsigned = 1u << 3,
+    LLVM_MARK_AS_BITMASK_ENUM(LoopBoundUnsigned)
+  };
+```
+
 ## Отладка кода
 
 Для сокращения количества ошибок в коде и времени затраченного на их поиск рекомендуется использовать конструкции `assert`. Для точного описания проверяемого утверждения следует использовать строковую константу:
