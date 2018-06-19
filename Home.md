@@ -1,6 +1,6 @@
 # TSAR Development Guide
 
-[User Guide](User.md) | [Building Guide](Build.md) | [Coding Standards](Code.md)
+[User Guide](User.md) | [Building Guide](Build.md) | [Coding Standards](Code.md) | [Instrumentation](Instr.md)
 
 ---
 
