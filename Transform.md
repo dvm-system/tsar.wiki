@@ -1,6 +1,6 @@
 # Преобразования
 
-[Home](Home) | [User Guide](User.md) | [Building Guide](Build.md) | [Coding Standards](Code.md) | [Instrumentation](Instr.md) | [Trasnsformation](Transform.md)
+[Home](Home) | [User Guide](User.md) | [Building Guide](Build.md) | [Coding Standards](Code.md)
 
 ---
 
