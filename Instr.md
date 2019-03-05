@@ -229,11 +229,11 @@ void sapforFuncBegin(void *DIFunc);
 void sapforFuncEnd(void *DIFunc);
 ```
 
-Перед первым использованием формальных параметров вставляются вызовы функций (для скалярных переменных и массивов соответственно):
+Перед первым использованием формальных параметров вставляются вызовы функций (для скалярных переменных и массивов соответственно), при этом регистрация переменных с помощью функций `sapforRegVar` и `sapforRegArr` не выполняется:
 
 ```C++
-void sapforRegDummyVar(void *DIFunc, void *Addr, std::uint64_t Position);
-void sapforRegDummyArr(void *DIFunc, std::unit64_ ArrSize, void *Addr, std::uint64_t Position);
+void sapforRegVar(void *DIVar, void *Addr, void *DIFunc, std::uint64_t Position);
+void sapforRegArr(void *DIVar, std::uint64_t ArrSize, void *Addr, void *DIFunction, std::uint64_t Position);
 ```
 
 Перед и после вызова функции вставляются вызовы функций:
