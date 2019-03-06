@@ -159,11 +159,12 @@ void sapforInitDI(void **DI, char *DIString, std::int64_t StartId);
 - `file`, `line1` - файл и строка в которой переменная была объявлена;
 - `name1` - имя переменной в исходной программе (не в LLVM IR);
 - `vtype` - глобальный идентификатор типа (см. `sapforDeclTypes()`);
-- `rank` - для массивов указывается количество измерений.
+- `rank` - для массивов указывается количество измерений;
+- `local` - устанавливается в `1`, если переменная является локальной (память выделяется на стеке), в противном случае устанавливается в `0`.
 
 ```C++
-"type=var_name*file=Jacobi.с*line1=28*name1=I*vtype=0**"
-"type=arr_name*file=Jacobi.c*line1=24*name1=A*vtype=2*rank=2**"
+"type=var_name*file=Jacobi.с*line1=28*name1=I*vtype=0*local=1**"
+"type=arr_name*file=Jacobi.c*line1=24*name1=A*vtype=2*rank=2*local=1**"
 ```
 
 Позиция (строка и столбец) в программе (тип `file_name`) - параметр `DILoc`:
