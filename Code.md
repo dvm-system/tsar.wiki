@@ -1,6 +1,6 @@
 # TSAR Coding Standards
 
-[Home](Home) | [User Guide](User.md) | [Building Guide](Build.md) | [Coding Standards](Code.md)
+[Home](Home) | [User Guide](User) | [Building Guide](Build) | [Coding Standards](Code)
 
 ---
 

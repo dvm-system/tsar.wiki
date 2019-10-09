@@ -1,10 +1,10 @@
 # User Guide
 
-[Home](Home) | [User Guide](User.md) | [Building Guide](Build.md) | [Coding Standards](Code.md)
+[Home](Home) | [User Guide](User) | [Building Guide](Build) | [Coding Standards](Code)
 
 ---
 
-[Instrumentation](Instr.md) | [Transformation](Transform.md)
+[Instrumentation](Instr) | [Transformation](Transform)
 
 Статический анализатор TSAR принимает на вход файл, содержащий программу на языке С/С++, либо внутреннее представление LLVM (LLVM IR).
 Тип файла определяется по расширению, для файлов содержащих LLVM IR должно быть задано расширение *.ll.
@@ -33,4 +33,4 @@ tsar -help
 
 * `Transformation options` управляют выполняемыми преобразованиями.
 
-Подробнее о преобразовании программ можно посмотреть [здесь](Transform.md).
+Подробнее о преобразовании программ можно посмотреть [здесь](Transform).

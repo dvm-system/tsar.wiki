@@ -1,6 +1,6 @@
 # Сборка анализатора
 
-[Home](Home) | [User Guide](User.md) | [Building Guide](Build.md) | [Coding Standards](Code.md)
+[Home](Home) | [User Guide](User) | [Building Guide](Build) | [Coding Standards](Code)
 
 ---
 
@@ -115,7 +115,7 @@ sudo apt-get install llvm-7.0-dev libclang-7.0-dev zlib1g-dev
 * **tsar** - проект статического анализатора TSAR (доступен при наличии опции **BUILD\_TSAR**).
 * **TSARServer** - проект статического анализатора в виде динамической библиотеки (доступен при наличии опции **TSAR\_SERVER**).
 * **TSARTool** - ядро статического анализатора (собирается на основе проектов с префиксом TSAR), используемое в **tsar** и **TSARServer**.
-* **da** - runtime-библиотека динаического анализатора SAPFOR (подробнее см. раздел [Instrumentation](Instr.md)).
+* **da** - runtime-библиотека динаического анализатора SAPFOR (подробнее см. раздел [Instrumentation](Instr)).
 * **CLANG\_BUILD** - проект компилятора Clang (доступен при наличии опции **BUILD\_CLANG**).
 * **OPT\_BUILD** - проект средства оптимизации opt (доступен при наличии опции **BUILD\_OPT**).
 * **LLC\_BUILD** - проект статического компилятора внутреннего представления LLVM llc (доступен при наличии опции **BUILD\_LLC**).

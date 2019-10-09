@@ -1,6 +1,6 @@
 # TSAR Development Guide
 
-[Home](Home) | [User Guide](User.md) | [Building Guide](Build.md) | [Coding Standards](Code.md)
+[Home](Home) | [User Guide](User) | [Building Guide](Build) | [Coding Standards](Code)
 
 ---
 
@@ -10,7 +10,7 @@
 
 При разработке применяется [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html) в комбинации c [LLVM Coding Standards](http://llvm.org/docs/CodingStandards.html) и некоторыми модификациями. Основные правила приведены в [здесь](Code.md).
 
-Инструкция по сборке анализатора в Microsoft Windows и в Unix-подобных системах приведена [здесь](Build.md).
+Инструкция по сборке анализатора в Microsoft Windows и в Unix-подобных системах приведена [здесь](Build).
 
 Документацию по языку С++ можно найти в следующих источниках:
 
