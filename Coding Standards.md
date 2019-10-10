@@ -2,26 +2,41 @@
 
 ## Документирование кода
 
-Допускается два вида комментариев:
+Все комментарии, размещенные в коде, должны быть написаны на английском языке. Допускается два вида комментариев:
 
 ````C++
 // Обычный комментарий
 
-/// \brief Документирующий комментарий оформляется в формате
+/// Документирующий комментарий оформляется в формате
 /// Doxygen-комментария (http://www.doxygen.org/).
 ///
 /// Документирующие Doxygen-комментарии должны быть написаны для всех открытых
 /// методов, членов, типов класса, всех доступных извне элементов (в том числе
-/// классов, пространств имен, типов (typedef)).
+/// классов, пространств имен, типов).
 /// \note Рекомендуется указывать комментарии и для остальных объектов.
 ````
 
-В начале каждого файла должен содержаться блок комментариев кратко описывающий содержимое файла.
+В начале каждого файла должен содержаться блок комментариев кратко описывающий содержимое файла, а также информация о лицензионном соглашении (NOTICE).
 
 ````C++
-//===--- tsar_private.h - Private Variable Analyzer -------------*- C++ -*-===//
+//===--- PrivateAnalysis.h - Private Variable Analyzer ----------*- C++ -*-===//
 //
 //                       Traits Static Analyzer (SAPFOR)
+//
+//
+// Copyright 2018 DVM System Group
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+// http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
 //
 //===----------------------------------------------------------------------===//
 //
@@ -49,7 +64,7 @@ enum DFSColor {
 После заголовка функции, ключевого слова `template`, специализируемого класса или функции отступы не ставятся.
 
 ````C++
-/// \brief Returns true if the specified directed graph is acyclic.
+/// Return true if the specified directed graph is acyclic.
 ///
 /// \param [in] G Directed graph, it can not be null.
 /// \pre The llvm::GraphTraits class should be specialized by GraphType.
@@ -85,6 +100,42 @@ template<class GraphType> inline bool isDAG(GraphType G) {
   }
 ````
 
+## Заголовочные файлы
+
+Подключаемые заголовочные файлы должны быть перечислены в лексикографическом порядке. При этом сначала указываются файлы относящиеся непосредственно к изменяемому проекту, данные файлы экранируются `"`. Имена остальных файлов экранируются `<...>`, сначала указываются файлы относящиеся к BCL, затем к Clang, LLVM и самыми последними указываются файлы стандартной библиотеки язка С++.
+
+Если заголовочные файлы доволяются в файл `.cpp` то независимо от имени указывается заголовончый файл логически связанный с данным `.cpp` файлом (чаще всего это файл с тем же именем, но расширением `.h`).
+
+Пример заголовочных файлов, подключаемых в файле `tsar/lib/Support/Clang/Utils.cpp`:
+
+````C++
+#include "tsar/Support/Clang/Utils.h"
+#include "tsar/Support/Utils.h"
+#include <bcl/utility.h>
+#include <clang/Analysis/CFG.h>
+#include <clang/ASTMatchers/ASTMatchFinder.h>
+#include <clang/Basic/LangOptions.h>
+#include <clang/Format/Format.h>
+#include <clang/Frontend/ASTUnit.h>
+#include <clang/Lex/Lexer.h>
+#include <clang/Tooling/Tooling.h>
+#include <llvm/ADT/DenseSet.h>
+#include <llvm/ADT/SmallPtrSet.h>
+#include <llvm/Support/Debug.h>
+#include <llvm/Support/raw_ostream.h>
+#include <numeric>
+#include <regex>
+````
+
+Для защиты от повторного подключения файлов внутри заголовочных файлов используются макросы (вместо директивы `#pragma once`):
+
+````C++
+#ifndef TSAR_CLANG_UTILS_H
+#define TSAR_CLANG_UTILS_H
+...
+#endif//TSAR_CLANG_UTILS_H
+````
+
 ## Имена
 
 **Имена классов и типов** должны начинаться с **заглавной буквы**. **Имена функций** начинаются со **строчной буквы**. Использование нижнего подчеркивания `_` и строчных букв в именах классов и типов допускается только для stl-подобных конструкций.
@@ -92,20 +143,20 @@ template<class GraphType> inline bool isDAG(GraphType G) {
 ````C++
   ...
   /// This type used to iterate over all nodes in the region body.
-  typedef std::vector<DFNode *>::const_iterator node_iterator;
+  using node_iterator = std::vector<DFNode *>::const_iterator;
 
   /// This type used to iterate over internal regions.
-  typedef std::vector<DFRegion *>::const_iterator region_iterator;
+  using region_iterator = std::vector<DFRegion *>::const_iterator;
   ...
-  /// Returns iterator that points to the beginning of the nodes list.
+  /// Return iterator that points to the beginning of the nodes list.
   node_iterator node_begin() const { return mNodes.begin(); }
 
-  /// Returns iterator that points to the ending of the nodes list.
+  /// Return iterator that points to the ending of the nodes list.
   node_iterator node_end() const { return mNodes.end(); }
   ...
 ````
 
-*Имена переменных* должны начинаться с **заглавной буквы**. Для **членов класса** должен ставиться префикс `m`, для глобальных переменных (использование которых не рекомедуется) - префикс `g`.
+*Имена переменных* должны начинаться с **заглавной буквы**. Для **закрытых членов класса** должен ставиться префикс `m`, для глобальных переменных (использование которых не рекомедуется) - префикс `g`.
 
 Имена должны быть понятны и точно описывать назначение именуемой сущности. Допускаются общеупотребительные в рамках проекта сокращения имен (BasicBlock - BB, Function - F, Control Flow Graph - CFG и т.д.), или сокращения имен с небольшой областью видимости для более компактного размещения кода.
 
@@ -114,7 +165,7 @@ template<class GraphType> inline bool isDAG(GraphType G) {
   for (auto I = LT::block_begin(L), E = LT::block_end(L); I != E; ++I) {
     if (Blocks.count(*I))
       continue;
-    DFBlock *N = new DFBlock(*I);
+    auto *N = new DFBlock(*I);
     R->addNode(N);
     Blocks.insert(std::make_pair(*I, N));
   }
@@ -125,6 +176,7 @@ template<class GraphType> inline bool isDAG(GraphType G) {
 
 Закрытые методы и члены классов должны быть размещены в конце описания класса.
 Объявление класса должно начинаться с секции `public`, затем следует секция `protected` и секция `private`.
+
 ````C++
   ...
   /// Specifies that there are unknown instructions in the node.
@@ -145,9 +197,24 @@ private:
 };
 ````
 
+Использование открытых членов класса допускается только в структурах, если отсутствуют другие закрытые члены класса и только если структура представляет из себя простой контейнер для хранения данных, не реализующий дополнительной функциональности.
+
+````C++
+struct GlobalOptions {
+  /// Print only names of files instead of full paths.
+  bool PrintFilenameOnly = false;
+  /// Disallow unsafe integer type cast in analysis passes.
+  bool IsSafeTypeCast = true;
+  /// Assume that subscript expression is in bounds value of an array dimension.
+  bool InBoundsSubscripts = false;
+  ...
+};
+````
+
 ## Классы не допускающие копирования
 
-Классы не допускающие копирования должны закрыто наследовать класс `bcl::Uncopyable` определенный в файле `idb/trunk/src/base/utility.h`
+Классы не допускающие копирования должны закрыто наследовать класс `bcl::Uncopyable` определенный в файле `bcl/utility.h`
+
 ````C++
 namespace llvm {
 /// This pass determines locations which can be privatized.
@@ -214,9 +281,20 @@ LLVM_ENABLE_BITMASK_ENUMS_IN_NAMESPACE()
     "The first node in the topological order differs from the entry node in the data-flow framework!");
 ````
 
+Чтобы пометить область код, которая никода не должны выполняться можно использовать конструкцию LLVM (`llvm_unreachable`):
+
+````C++
+  switch (getKind()) {
+  default:
+    llvm_unreachable("Unknown kind of an alias node!");
+    break;
+  case KIND_TOP:
+    ...
+````
+
 В данном случае аварийный останов программы произойдет, если условие `*I == GT::getEntryNode(DFG)` окажется ложно. При этом текстовое сообщение, описывающее проверяемое утверждение, не влияет на выполнение проверки и используется в пояснительных целях.
 
-Конструкции `assert` могут быть удалены на этапе компиляции и **не должны менять поведение программы**. После их отключения программа должна оставаться корректной. Следовательно, внутри данных конструкций нельзя изменять переменные программы, используемые не только с целью отладки, вызывать функции, изменяющие состояние программы.
+Конструкции `assert` и `llvm_unreachabel` могут быть удалены на этапе компиляции и **не должны менять поведение программы**. После их отключения программа должна оставаться корректной. Следовательно, внутри данных конструкций нельзя изменять переменные программы, используемые не только с целью отладки, вызывать функции, изменяющие состояние программы.
 
 Для проверки утверждений на этапе компиляции могут использоваться конструкции `static_assert`:
 
