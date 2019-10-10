@@ -1,5 +1,3 @@
-# Инструментация
-
 * [1 Введение](#1-introduction)
 * [2 Инструментация и динамический анализ программы](#2-instrumentation-and-dynamic-analysis)
 * [3 Обозначения формальных параметров](#3-formal-parameters)

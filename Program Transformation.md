@@ -1,5 +1,3 @@
-# Преобразования
-
 1. [Введение](#1-introduction)
 2. [Подстановка процедур](#2-function-inlining)
 3. [Распространение выражений](#3-expression-propagation)

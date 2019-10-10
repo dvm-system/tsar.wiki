@@ -1,5 +1,3 @@
-# Сборка анализатора
-
 Сборка анализатора поддерживается как в Microsoft Windows так и в Unix-подобных системах. Начиная с Windows 10, c установленным [Anniversary Update](https://www.microsoft.com/en-us/windows/features), возможна сборка анализатора в [Bash on Ubuntu on Windows](https://blogs.msdn.microsoft.com/wsl/2016/07/08/bash-on-ubuntu-on-windows-10-anniversary-update/) (инструкцию по установке Bash on Ubuntu on Windows можно посмотреть [здесь](https://msdn.microsoft.com/commandline/wsl/install_guide?f=255&MSPPError=-2147217396)). Для сборки системы необходимо наличие системы контроля версий [Git](https://git-scm.com/), компилятора С++ с поддержкой С++11, [CMake](https://cmake.org/) версии не ниже 3.4.3. Также необходимо наличие LLVM и Clang версии 7.0. В Unix-подобных системах, а также в Bash on Ubuntu on Windows можно использовать готовые пакеты LLVM и Clang, в ОС Windows потребуется сборка LLVM и Clang из исходных кодов (в этом случае дополнительно должен быть установлен [Python](https://www.python.org/) версии 2.7).
 
 Исходные коды LLVM и Clang могут быть загружены из официального монолитного [GIT-репозитория](https://github.com/llvm/llvm-project), а также из ранее использовавшихся [SVN-репозитория](http://llvm.org/svn/llvm-project/) и [GIT-репозитория](https://git.llvm.org/git/llvm). Для конфигурирования сборки SAPFOR используется CMake, при этом LLVM и Clang могут быть собраны/установлены отдельно в виде пакетов, либо их сборка может быть сконфигурирована автоматически вместе с SAPFOR (см. соответсвующие опции CMake ниже). Инструкцию по сборке LLVM и Clang можно найти [здесь](http://llvm.org/docs/GettingStarted.html) (важно, чтобы в списке собираемых пакетов был указан clang).
@@ -111,7 +109,7 @@ sudo apt-get install llvm-7.0-dev libclang-7.0-dev zlib1g-dev
 * **tsar** - проект статического анализатора TSAR (доступен при наличии опции **BUILD\_TSAR**).
 * **TSARServer** - проект статического анализатора в виде динамической библиотеки (доступен при наличии опции **TSAR\_SERVER**).
 * **TSARTool** - ядро статического анализатора (собирается на основе проектов с префиксом TSAR), используемое в **tsar** и **TSARServer**.
-* **da** - runtime-библиотека динаического анализатора SAPFOR (подробнее см. раздел [Instrumentation](Instr)).
+* **da** - runtime-библиотека динаического анализатора SAPFOR (подробнее см. раздел [Instrumentation](Instrumentation)).
 * **CLANG\_BUILD** - проект компилятора Clang (доступен при наличии опции **BUILD\_CLANG**).
 * **OPT\_BUILD** - проект средства оптимизации opt (доступен при наличии опции **BUILD\_OPT**).
 * **LLC\_BUILD** - проект статического компилятора внутреннего представления LLVM llc (доступен при наличии опции **BUILD\_LLC**).
