@@ -1,9 +1,5 @@
 # Преобразования
 
-[Home](Home) | [User Guide](User) | [Building Guide](Build) | [Coding Standards](Code)
-
----
-
 - [1. Введение](#markdown-header-1)
 - [2. Подстановка процедур](#markdown-header-2)
 - [3. Распространение выражений](#markdown-header-3)

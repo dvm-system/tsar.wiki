@@ -1,9 +1,5 @@
 # Инструментация
 
-[Home](Home) | [User Guide](User) | [Building Guide](Build) | [Coding Standards](Code)
-
----
-
 - [1. Инструментация и динамический анализ программы](#markdown-header-1)
 - [2. Обозначения формальных параметров](#markdown-header-2)
 - [3. Мета информация](#markdown-header-3)
