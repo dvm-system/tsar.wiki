@@ -123,14 +123,14 @@ sudo apt-get install llvm-7.0-dev libclang-7.0-dev zlib1g-dev
 Чтобы собрать и установить все инструменты нужно последовательно собрать проекты ALL\_BUILD и INSTALL в Visual Studio, либо выполнить в директории, указанной в **Where to build the binaries**:
 
 ````bash
-sudo make
+make
 sudo make install
 ````
 
 Допускается многопоточная сборка, для этого может быть использована опция `-j` утилиты make, например для сборки на 6-ядерном процессоре может использовать
 
 ````bash
-sudo make -j6
+make -j6
 ````
 
 ## Переменные, используемые для конфигурации CMake
