@@ -5,3 +5,4 @@
   * [Инструментация программ](Instrumentation)
 * [Руководство разработчика](Development-Guide)
   * [Оформление кода](Coding-Standards)
+  * [Функциональные проходы внутри модульного](Function-Pass-Provider)
