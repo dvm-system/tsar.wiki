@@ -1,6 +1,7 @@
 * [Домашняя страница](Home)
 * [Сборка системы](Building-Guide)
 * [Руководство пользователя](User-Guide)
+  * [Анализ программ](Program-Analysis)
   * [Преобразование программ](Program-Transformation)
   * [Инструментация программ](Instrumentation)
 * [Руководство разработчика](Development-Guide)
