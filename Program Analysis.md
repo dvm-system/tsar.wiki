@@ -42,7 +42,7 @@
       "Name": <name>
     },
     ...
-   ]
+   ],
   "Loops": [
     {
       "File": <path-to-file>,
