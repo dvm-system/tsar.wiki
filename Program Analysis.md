@@ -24,6 +24,7 @@
 
 ```
 {
+  "name" : "RawInfo",
   "Functions" : [
     {
       "File": <path-to-file>,
