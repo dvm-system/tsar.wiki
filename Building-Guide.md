@@ -1,4 +1,28 @@
-Сборка анализатора поддерживается как в Microsoft Windows так и в Unix-подобных системах. Начиная с Windows 10, c установленным [Anniversary Update](https://www.microsoft.com/en-us/windows/features), возможна сборка анализатора в [Bash on Ubuntu on Windows](https://blogs.msdn.microsoft.com/wsl/2016/07/08/bash-on-ubuntu-on-windows-10-anniversary-update/) (инструкцию по установке Bash on Ubuntu on Windows можно посмотреть [здесь](https://msdn.microsoft.com/commandline/wsl/install_guide?f=255&MSPPError=-2147217396)). Для сборки системы необходимо наличие системы контроля версий [Git](https://git-scm.com/), компилятора С++ с поддержкой С++17, [CMake](https://cmake.org/) версии не ниже 3.4.3. Также необходимо наличие LLVM и Clang версии 11.x. В Unix-подобных системах, а также в Bash on Ubuntu on Windows можно использовать готовые пакеты LLVM и Clang, в ОС Windows потребуется сборка LLVM и Clang из исходных кодов (в этом случае дополнительно должен быть установлен [Python](https://www.python.org/) версии 2.7).
+Сборка системы SAPFOR поддерживается как в Microsoft Windows так и в Unix-подобных системах. Начиная с Windows 10, c установленным [Anniversary Update](https://www.microsoft.com/en-us/windows/features), возможна сборка анализатора в [Bash on Ubuntu on Windows](https://blogs.msdn.microsoft.com/wsl/2016/07/08/bash-on-ubuntu-on-windows-10-anniversary-update/) (инструкцию по установке Bash on Ubuntu on Windows можно посмотреть [здесь](https://msdn.microsoft.com/commandline/wsl/install_guide?f=255&MSPPError=-2147217396)).
+
+Можно выполнить быструю сборку системы с предустановленными настройками используя Docker и редактор Microsoft Visual Studio Code, либо можно выполнить сборку в ручном режиме на поддерживаемых системах.
+
+# Get started with Docker
+
+Данный способ сборки позволяет собрать систему SAPFOR со всеми компонентами (статический и динамический анализатор, интерактивная оболочка и система тестирования с базовым набором тестов) внутри контейнера, c возможностью использования и разработки SAPFOR с помощью редактора [Microsoft Visual Studio Code](https://code.visualstudio.com/).
+
+Предварительно должны быть установлены:
+
+1. [Docker Desktop](https://docker.com), инструкцию по установке можно найти [здесь](https://docs.docker.com/get-docker/),
+2. [Microsoft Visual Stuido Code](https://code.visualstudio.com/) с расширением [Remote Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers); данное расширение входит в пакет расширений Microsoft для С++ разработчиков [C/C++ Extension Pack](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools-extension-pack).
+
+Чтобы создать контейнер необходимо:
+
+1. Выполнить команду Visual Studio Code `Remote-Containers: Clone Repository in Container Volume`. Для этого необходимо в Visual Studio Code открыть `Command Palette` комбинацией клавиш `Ctrl+Shift+P`, ввести имя команды и нажать `Enter`.
+2. В появившемся окне ввести путь до объединенного репозитория SAPFOR https://github.com/dvm-system/sapfor и нажать `Enter`. В результате будет создан контейнер на основе Ubuntu и установлены необходимые пакеты (загрузка и установка компонент может занять некоторое время).
+3. Внутри контейнера выполнить команду Visual Studio Code `CMake: Build` (воспользовавшись `Command Palette` доступной по комбинации `Ctrl+Shift+P`). В результате будет выполнена сборка системы SAPFOR внутри контейнера.
+4. Внутри контейнера выполнить команду Visual Studio Code `CMake: Install`. В результате анализатор системы SAPFOR станет доступен из интегрированного в Visual Studio Code терминала (комбинация Ctr+\`), а запуск интерактивной оболочки стент возможен из контекстного меню доступного по щелчку правой конопки мыши на файлах, содержащих С/С++ код.
+
+> **Замечание**. Если при сборке SAPFOR значительно возрастает объем потребляемой оперативной памяти, то можно уменьшит количество одновременно запущенных задач. Для этого нужно октрыть панель настроек Visual Studio Code (выполнив комнаду `Preferences: Open Settings (UI)`) и явно указать значение свойства `Cmake: Parallel Jobs` для расширения `CMake Tools configuration`.
+
+# Customize your build
+
+Для сборки системы необходимо наличие системы контроля версий [Git](https://git-scm.com/), компилятора С++ с поддержкой С++17, [CMake](https://cmake.org/) версии не ниже 3.4.3. Также необходимо наличие LLVM и Clang версии 11.x. В Unix-подобных системах, а также в Bash on Ubuntu on Windows можно использовать готовые пакеты LLVM и Clang, в ОС Windows потребуется сборка LLVM и Clang из исходных кодов (в этом случае дополнительно должен быть установлен [Python](https://www.python.org/) версии 2.7).
 
 Исходные коды LLVM и Clang могут быть загружены из официального монолитного [GIT-репозитория](https://github.com/llvm/llvm-project). Для конфигурирования сборки SAPFOR используется CMake, при этом LLVM и Clang могут быть собраны/установлены отдельно в виде пакетов, либо их сборка может быть сконфигурирована автоматически вместе с SAPFOR (см. соответствующие опции CMake ниже). Инструкцию по сборке LLVM и Clang можно найти [здесь](http://llvm.org/docs/GettingStarted.html) (важно, чтобы в списке собираемых пакетов был указан clang).
 
