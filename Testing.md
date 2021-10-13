@@ -46,7 +46,7 @@ git clone https://github.com/dvm-system/tsar-test
 
 # Настройка репозитория с тестами.
 cd tsar-test
-mkdir build && cd tsar-test
+mkdir build && cd build
 cmake .. -DPTS_EXECUTABLE=<path-to-pts> -DTSAR_DIR=<path-to-tsar> -DDVM_DIR=<path-to-dvm>
 cmake --build .
 
