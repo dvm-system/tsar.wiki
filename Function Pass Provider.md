@@ -52,7 +52,7 @@ using DependenceProvider =
   FunctionPassProvider<DIDependenceAnalysisPass, DIEstimateMemoryPass>;
 }
 
-INITIALIZE_PROVIDER("dep-provider", "Dependence Provider", DependenceProvider)
+INITIALIZE_PROVIDER(DependenceProvider, "dep-provider", "Dependence Provider")
 
 bool SomeModulePass::runOnModule(Module &M) {
   // Перед исполнением всех проходов, требующихся для корректного выполнения
@@ -116,16 +116,16 @@ class SimplePassProvider: public FunctionPassProvider<P1, P2> {
 ### 2. Выполнить инициализацию класса-провайдера и запрашиваемых проходов.
 
 ```C
-INITIALIZE_PROVIDER_BEGIN("simple-p", "Simple Provider", SimplePassProvider)
+INITIALIZE_PROVIDER_BEGIN(SimplePassProvider, "simple-p", "Simple Provider")
 INITIALIZE_PASS_DEPENDENCY(P1)
 INITIALIZE_PASS_DEPENDENCY(P2)
-INITIALIZE_PROVIDER_END("simple-p", "Simple Provider", SimplePassProvider)
+INITIALIZE_PROVIDER_END(SimplePassProvider, "simple-p", "Simple Provider")
 ```
 
 Если известно, что запрашиваемые проходы будут уже инициализированны на момент инициализации класса-провайдера, то можно использовать упрощенную форму инициализации:
 
 ```C++
-INITIALIZE_PROVIDER("simple-p", "Simple Provider", SimplePassProvider)
+INITIALIZE_PROVIDER(SimplePassProvider, "simple-p", "Simple Provider")
 ```
 
 ### 3. Добавить провайдер в список зависимостей модульного прохода
